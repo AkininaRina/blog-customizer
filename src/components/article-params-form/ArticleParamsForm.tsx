@@ -18,7 +18,11 @@ import {
 
 import styles from './ArticleParamsForm.module.scss';
 
-export const ArticleParamsForm = () => {
+type ArticleParamsFormProps = {
+	onApply: (state: ArticleStateType) => void;
+};
+
+export const ArticleParamsForm = ({ onApply }: ArticleParamsFormProps) => {
 	const [isOpen, setIsOpen] = useState(false);
 	const [formState, setFormState] =
 		useState<ArticleStateType>(defaultArticleState);
@@ -36,6 +40,16 @@ export const ArticleParamsForm = () => {
 			...formState,
 			[key]: value,
 		});
+	};
+
+	const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+		event.preventDefault();
+		onApply(formState);
+	};
+
+	const handleReset = () => {
+		setFormState(defaultArticleState);
+		onApply(defaultArticleState);
 	};
 
 	useEffect(() => {
@@ -61,7 +75,7 @@ export const ArticleParamsForm = () => {
 			<ArrowButton isOpen={isOpen} onClick={handleArrowButtonClick} />
 			<aside
 				className={clsx(styles.container, isOpen && styles.container_open)}>
-				<form className={styles.form} ref={formRef}>
+				<form className={styles.form} ref={formRef} onSubmit={handleSubmit}>
 					<Select
 						title='Шрифт'
 						selected={formState.fontFamilyOption}
@@ -99,8 +113,14 @@ export const ArticleParamsForm = () => {
 						options={contentWidthArr}
 						onChange={(option) => handleChange('contentWidth', option)}
 					/>
+
 					<div className={styles.bottomContainer}>
-						<Button title='Сбросить' htmlType='reset' type='clear' />
+						<Button
+							title='Сбросить'
+							htmlType='reset'
+							type='clear'
+							onClick={handleReset}
+						/>
 						<Button title='Применить' htmlType='submit' type='apply' />
 					</div>
 				</form>
