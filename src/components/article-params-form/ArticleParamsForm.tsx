@@ -7,6 +7,7 @@ import { RadioGroup } from 'src/ui/radio-group';
 import { Separator } from 'src/ui/separator';
 
 import {
+	ArticleStateType,
 	backgroundColors,
 	contentWidthArr,
 	defaultArticleState,
@@ -19,10 +20,22 @@ import styles from './ArticleParamsForm.module.scss';
 
 export const ArticleParamsForm = () => {
 	const [isOpen, setIsOpen] = useState(false);
+	const [formState, setFormState] =
+		useState<ArticleStateType>(defaultArticleState);
 	const formRef = useRef<HTMLFormElement>(null);
 
 	const handleArrowButtonClick = () => {
 		setIsOpen(!isOpen);
+	};
+
+	const handleChange = (
+		key: keyof ArticleStateType,
+		value: ArticleStateType[keyof ArticleStateType]
+	) => {
+		setFormState({
+			...formState,
+			[key]: value,
+		});
 	};
 
 	useEffect(() => {
@@ -51,35 +64,40 @@ export const ArticleParamsForm = () => {
 				<form className={styles.form} ref={formRef}>
 					<Select
 						title='Шрифт'
-						selected={defaultArticleState.fontFamilyOption}
+						selected={formState.fontFamilyOption}
 						options={fontFamilyOptions}
+						onChange={(option) => handleChange('fontFamilyOption', option)}
 					/>
 
 					<RadioGroup
 						title='Размер шрифта'
 						name='font-size'
-						selected={defaultArticleState.fontSizeOption}
+						selected={formState.fontSizeOption}
 						options={fontSizeOptions}
+						onChange={(option) => handleChange('fontSizeOption', option)}
 					/>
 
 					<Select
 						title='Цвет шрифта'
-						selected={defaultArticleState.fontColor}
+						selected={formState.fontColor}
 						options={fontColors}
+						onChange={(option) => handleChange('fontColor', option)}
 					/>
 
 					<Separator />
 
 					<Select
 						title='Цвет фона'
-						selected={defaultArticleState.backgroundColor}
+						selected={formState.backgroundColor}
 						options={backgroundColors}
+						onChange={(option) => handleChange('backgroundColor', option)}
 					/>
 
 					<Select
 						title='Ширина контента'
-						selected={defaultArticleState.contentWidth}
+						selected={formState.contentWidth}
 						options={contentWidthArr}
+						onChange={(option) => handleChange('contentWidth', option)}
 					/>
 					<div className={styles.bottomContainer}>
 						<Button title='Сбросить' htmlType='reset' type='clear' />
