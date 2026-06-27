@@ -26,7 +26,7 @@ export const ArticleParamsForm = ({ onApply }: ArticleParamsFormProps) => {
 	const [isOpen, setIsOpen] = useState(false);
 	const [formState, setFormState] =
 		useState<ArticleStateType>(defaultArticleState);
-	const formRef = useRef<HTMLFormElement>(null);
+	const asideRef = useRef<HTMLElement>(null);
 
 	const handleArrowButtonClick = () => {
 		setIsOpen(!isOpen);
@@ -58,7 +58,10 @@ export const ArticleParamsForm = ({ onApply }: ArticleParamsFormProps) => {
 		}
 
 		const handleOutsideClick = (event: MouseEvent) => {
-			if (formRef.current && !formRef.current.contains(event.target as Node)) {
+			if (
+				asideRef.current &&
+				!asideRef.current.contains(event.target as Node)
+			) {
 				setIsOpen(false);
 			}
 		};
@@ -74,45 +77,60 @@ export const ArticleParamsForm = ({ onApply }: ArticleParamsFormProps) => {
 		<>
 			<ArrowButton isOpen={isOpen} onClick={handleArrowButtonClick} />
 			<aside
+				ref={asideRef}
 				className={clsx(styles.container, isOpen && styles.container_open)}>
-				<form className={styles.form} ref={formRef} onSubmit={handleSubmit}>
-					<Select
-						title='Шрифт'
-						selected={formState.fontFamilyOption}
-						options={fontFamilyOptions}
-						onChange={(option) => handleChange('fontFamilyOption', option)}
-					/>
+				<form className={styles.form} onSubmit={handleSubmit}>
+					<h2 className={styles.title}>Задайте параметры</h2>
 
-					<RadioGroup
-						title='Размер шрифта'
-						name='font-size'
-						selected={formState.fontSizeOption}
-						options={fontSizeOptions}
-						onChange={(option) => handleChange('fontSizeOption', option)}
-					/>
+					<div className={styles.field}>
+						<Select
+							title='Шрифт'
+							selected={formState.fontFamilyOption}
+							options={fontFamilyOptions}
+							onChange={(option) => handleChange('fontFamilyOption', option)}
+						/>
+					</div>
 
-					<Select
-						title='Цвет шрифта'
-						selected={formState.fontColor}
-						options={fontColors}
-						onChange={(option) => handleChange('fontColor', option)}
-					/>
+					<div className={styles.field}>
+						<RadioGroup
+							title='Размер шрифта'
+							name='font-size'
+							selected={formState.fontSizeOption}
+							options={fontSizeOptions}
+							onChange={(option) => handleChange('fontSizeOption', option)}
+						/>
+					</div>
 
-					<Separator />
+					<div className={styles.field}>
+						<Select
+							title='Цвет шрифта'
+							selected={formState.fontColor}
+							options={fontColors}
+							onChange={(option) => handleChange('fontColor', option)}
+						/>
+					</div>
 
-					<Select
-						title='Цвет фона'
-						selected={formState.backgroundColor}
-						options={backgroundColors}
-						onChange={(option) => handleChange('backgroundColor', option)}
-					/>
+					<div className={styles.separator}>
+						<Separator />
+					</div>
 
-					<Select
-						title='Ширина контента'
-						selected={formState.contentWidth}
-						options={contentWidthArr}
-						onChange={(option) => handleChange('contentWidth', option)}
-					/>
+					<div className={styles.field}>
+						<Select
+							title='Цвет фона'
+							selected={formState.backgroundColor}
+							options={backgroundColors}
+							onChange={(option) => handleChange('backgroundColor', option)}
+						/>
+					</div>
+
+					<div className={styles.field}>
+						<Select
+							title='Ширина контента'
+							selected={formState.contentWidth}
+							options={contentWidthArr}
+							onChange={(option) => handleChange('contentWidth', option)}
+						/>
+					</div>
 
 					<div className={styles.bottomContainer}>
 						<Button
